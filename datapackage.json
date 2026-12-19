@@ -1,0 +1,574 @@
+{
+  "profile": "data-package",
+  "name": "us-d2d-soliciting-rules-data",
+  "title": "U.S. Municipal Door-to-Door Soliciting Rules Dataset",
+  "description": "Door-to-door soliciting, peddling and solicitor-permit rules for U.S. municipalities, compiled from published municipal codes with the quoted operative clause, code section, source and read date for each town.",
+  "homepage": "https://www.knockfiber.com/research/door-to-door-soliciting-rules",
+  "version": "2026.12",
+  "created": "2026-12-19T00:00:00Z",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "authors": [
+    {
+      "title": "KnockFiber Research",
+      "path": "https://www.knockfiber.com/research/door-to-door-soliciting-rules"
+    }
+  ],
+  "keywords": [
+    "door-to-door",
+    "soliciting",
+    "solicitor permit",
+    "peddler",
+    "municipal code",
+    "United States",
+    "open data"
+  ],
+  "sources": [
+    {
+      "title": "KnockFiber Research: Door-to-Door Soliciting Rules by Town",
+      "path": "https://www.knockfiber.com/research/door-to-door-soliciting-rules"
+    }
+  ],
+  "resources": [
+    {
+      "name": "us-d2d-soliciting-rules",
+      "path": "data/us-d2d-soliciting-rules.csv",
+      "title": "U.S. Municipal Door-to-Door Soliciting Rules Dataset",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 404728,
+      "hash": "sha256:8a1bf72ab07379fbac9c6c92db30514c22315475c08082a976f094dc116c2539",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "KnockFiber Research: Door-to-Door Soliciting Rules by Town",
+          "path": "https://www.knockfiber.com/research/door-to-door-soliciting-rules"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable record identifier, formatted <state>-<town> in lowercase.",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "Two-letter USPS state abbreviation.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "state_name",
+            "type": "string",
+            "description": "Full state name."
+          },
+          {
+            "name": "town",
+            "type": "string",
+            "description": "Municipality name.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "County in which the municipality is located."
+          },
+          {
+            "name": "class",
+            "type": "string",
+            "description": "Rule classification: permit_required, registration_required, barred, hours_or_sign_rules, unclear_ask_clerk, or not_online.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "barred",
+                "hours_or_sign_rules",
+                "not_online",
+                "permit_required",
+                "registration_required",
+                "unclear_ask_clerk"
+              ]
+            }
+          },
+          {
+            "name": "code_section",
+            "type": "string",
+            "description": "Municipal code chapter, article and section governing door-to-door soliciting."
+          },
+          {
+            "name": "instrument",
+            "type": "string",
+            "description": "Codification or supplement version of the code that was read."
+          },
+          {
+            "name": "quote",
+            "type": "string",
+            "description": "Quoted operative clause from the municipal code."
+          },
+          {
+            "name": "host",
+            "type": "string",
+            "description": "Host of the published municipal code (for example Municode or American Legal)."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "URL of the source code section.",
+            "format": "uri"
+          },
+          {
+            "name": "as_read",
+            "type": "date",
+            "description": "Date (YYYY-MM-DD) on which the source was read.",
+            "format": "%Y-%m-%d"
+          },
+          {
+            "name": "hours_or_sign_rule",
+            "type": "string",
+            "description": "Hours-of-day limits and posted no-soliciting sign rules, if any."
+          },
+          {
+            "name": "permit_mechanics",
+            "type": "string",
+            "description": "Permit, registration or license mechanics described in the code, if any."
+          },
+          {
+            "name": "public_note",
+            "type": "string",
+            "description": "Plain-language summary of what the code provides."
+          }
+        ],
+        "primaryKey": "id"
+      }
+    },
+    {
+      "name": "us-d2d-soliciting-rules-json",
+      "path": "data/us-d2d-soliciting-rules.json",
+      "title": "U.S. Municipal Door-to-Door Soliciting Rules Dataset (JSON)",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "bytes": 531374,
+      "hash": "sha256:1790053efd019434a2c2f2d50839b431dc38251fbde6ec5672826c28e53a3300"
+    },
+    {
+      "name": "state-alabama",
+      "path": "data/states/alabama.csv",
+      "title": "Alabama (AL)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 12311,
+      "hash": "sha256:71e2e021e467aec232929e8ed50430e6f685e8b8ee00f3c1aec682fada5dc259"
+    },
+    {
+      "name": "state-arizona",
+      "path": "data/states/arizona.csv",
+      "title": "Arizona (AZ)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 8028,
+      "hash": "sha256:d1c55e6a831f83b8fcf5d5662e74256f71e31d4d645e12ca88e97288a18f3d78"
+    },
+    {
+      "name": "state-arkansas",
+      "path": "data/states/arkansas.csv",
+      "title": "Arkansas (AR)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 2687,
+      "hash": "sha256:14373f45fe4cc070126733900008598721582b83274f2769a51c6c6b430ea305"
+    },
+    {
+      "name": "state-california",
+      "path": "data/states/california.csv",
+      "title": "California (CA)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 8117,
+      "hash": "sha256:a4b0bdb59f1bdac3f5b3e3c2f1a0142dd5e1b12ea426c925aa3f01c21281861c"
+    },
+    {
+      "name": "state-colorado",
+      "path": "data/states/colorado.csv",
+      "title": "Colorado (CO)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 4617,
+      "hash": "sha256:a690b95aaaaa721c6e2df6e8ff5c61b59755c2751e203eac4e494ce3a356bc2a"
+    },
+    {
+      "name": "state-connecticut",
+      "path": "data/states/connecticut.csv",
+      "title": "Connecticut (CT)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 15154,
+      "hash": "sha256:4b7edf3dea24918b6cb8ed1298d9b1ca4ba03d313ee3c85c4280a5a81262c50b"
+    },
+    {
+      "name": "state-florida",
+      "path": "data/states/florida.csv",
+      "title": "Florida (FL)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 12449,
+      "hash": "sha256:dacd163a58e23b32c0fb1bf688a13e84f9ea2e0b1a887e03f28198ba0bcfa8f8"
+    },
+    {
+      "name": "state-georgia",
+      "path": "data/states/georgia.csv",
+      "title": "Georgia (GA)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 24210,
+      "hash": "sha256:747836bc4a53f84391f6801a80633f1ec5160645310eac028b49c3676382b83a"
+    },
+    {
+      "name": "state-idaho",
+      "path": "data/states/idaho.csv",
+      "title": "Idaho (ID)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 6009,
+      "hash": "sha256:48d6f0b708b54070c2860516aa646d4c7e31d62c47fdba44ddb1382420036b4a"
+    },
+    {
+      "name": "state-illinois",
+      "path": "data/states/illinois.csv",
+      "title": "Illinois (IL)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 6655,
+      "hash": "sha256:63ed574ee46183d2e98f97368d79ffc3a5919d0d39e806470f63732be0378f6c"
+    },
+    {
+      "name": "state-indiana",
+      "path": "data/states/indiana.csv",
+      "title": "Indiana (IN)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 13870,
+      "hash": "sha256:b2d649a3d6906b2c91f3a08cb113bb81c8c5ff63882aed80dd64f28402d5eb54"
+    },
+    {
+      "name": "state-iowa",
+      "path": "data/states/iowa.csv",
+      "title": "Iowa (IA)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 17513,
+      "hash": "sha256:e6d3d8d116e9d4e27e44c837a2696cfa3d933f6463ee711bbf9e97446b45d9d9"
+    },
+    {
+      "name": "state-kansas",
+      "path": "data/states/kansas.csv",
+      "title": "Kansas (KS)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 3845,
+      "hash": "sha256:e47f3262aabdd3973d41540279646e28d0ff45a6d517694520e57b7e681e0855"
+    },
+    {
+      "name": "state-kentucky",
+      "path": "data/states/kentucky.csv",
+      "title": "Kentucky (KY)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 4338,
+      "hash": "sha256:532873f40c0078bbdb769b7becac23070b649ea0ea13230bed4a5200299d58d3"
+    },
+    {
+      "name": "state-louisiana",
+      "path": "data/states/louisiana.csv",
+      "title": "Louisiana (LA)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 15308,
+      "hash": "sha256:a3da8430671ee4b51dc314b3f20397416c76ca23cc97ff965de52b8c89dd600f"
+    },
+    {
+      "name": "state-maine",
+      "path": "data/states/maine.csv",
+      "title": "Maine (ME)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 3001,
+      "hash": "sha256:354169cf2f358a6e0c87b930dfcf2281c3681240b5bac0f6d93490fb1f051e98"
+    },
+    {
+      "name": "state-maryland",
+      "path": "data/states/maryland.csv",
+      "title": "Maryland (MD)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1682,
+      "hash": "sha256:1f1ab69c9605661e5c26dc367bec76fe055f6c40ff1283050f747a78377ba3ce"
+    },
+    {
+      "name": "state-michigan",
+      "path": "data/states/michigan.csv",
+      "title": "Michigan (MI)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 9052,
+      "hash": "sha256:0f4de45f6c018c8e1bc8e7815aa8c011b7b71e177a49f7d911436c15b806cce0"
+    },
+    {
+      "name": "state-minnesota",
+      "path": "data/states/minnesota.csv",
+      "title": "Minnesota (MN)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 9403,
+      "hash": "sha256:594854f99ca3f487ed288f35ab4cce497e406933fbc27658a314e2e60c05cdc2"
+    },
+    {
+      "name": "state-mississippi",
+      "path": "data/states/mississippi.csv",
+      "title": "Mississippi (MS)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 17453,
+      "hash": "sha256:b117b293bb2c6e7fee17dd158a7fbdccd527d31d7d127a8d758e8de46f93caae"
+    },
+    {
+      "name": "state-missouri",
+      "path": "data/states/missouri.csv",
+      "title": "Missouri (MO)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 20026,
+      "hash": "sha256:ebeea73cb55b4ae9b582e558ef0f52c1f8acc72cf833e9edd62bce53a5e90c50"
+    },
+    {
+      "name": "state-nebraska",
+      "path": "data/states/nebraska.csv",
+      "title": "Nebraska (NE)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 14386,
+      "hash": "sha256:90f56c258c8a26ca7dabf4816e9d5bba1618fa937999e9c549b5ba53b95c3658"
+    },
+    {
+      "name": "state-nevada",
+      "path": "data/states/nevada.csv",
+      "title": "Nevada (NV)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 3284,
+      "hash": "sha256:0711f652f3409fee601e51db58be660acc9d24f7dba8fbcc9a5978c71cfcebb4"
+    },
+    {
+      "name": "state-new-hampshire",
+      "path": "data/states/new-hampshire.csv",
+      "title": "New Hampshire (NH)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 4056,
+      "hash": "sha256:cf1537a452fd6241c4a1608c648d83e9a43c1ba966831cfc26eb6414830cc9f2"
+    },
+    {
+      "name": "state-new-mexico",
+      "path": "data/states/new-mexico.csv",
+      "title": "New Mexico (NM)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 6701,
+      "hash": "sha256:c57c895bc81917e0fd5d5142f11815b72cd499aad3c03752e035aa468ed3d951"
+    },
+    {
+      "name": "state-new-york",
+      "path": "data/states/new-york.csv",
+      "title": "New York (NY)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 13999,
+      "hash": "sha256:b06ce32b587c90fe8c4f6e3512f9b13a5d0cf01518ce46d86148a7a27aa4aae0"
+    },
+    {
+      "name": "state-north-carolina",
+      "path": "data/states/north-carolina.csv",
+      "title": "North Carolina (NC)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 12809,
+      "hash": "sha256:f03f6374062f94c4f4e69bd1795a39d7aab91637bc9390f0cb5617a852bdb252"
+    },
+    {
+      "name": "state-ohio",
+      "path": "data/states/ohio.csv",
+      "title": "Ohio (OH)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 8540,
+      "hash": "sha256:a27acceb07e09f3bad832c009a35e80935be5a01d831e452eeb4db9bf1cf80e2"
+    },
+    {
+      "name": "state-oklahoma",
+      "path": "data/states/oklahoma.csv",
+      "title": "Oklahoma (OK)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 20607,
+      "hash": "sha256:b2f784ff829884cd1026f5c3e4a8db10b61097e3a53a35c5ed212c172067e01d"
+    },
+    {
+      "name": "state-oregon",
+      "path": "data/states/oregon.csv",
+      "title": "Oregon (OR)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 10889,
+      "hash": "sha256:1a73efa0c45627c2ddded961e946e12cb0fb7e8e4fae4648a3d52133a5f17a14"
+    },
+    {
+      "name": "state-pennsylvania",
+      "path": "data/states/pennsylvania.csv",
+      "title": "Pennsylvania (PA)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 3408,
+      "hash": "sha256:7ea797dc3e60ff98476b86821378448c3158046e7e0e25cb3eff82703e280ad7"
+    },
+    {
+      "name": "state-south-carolina",
+      "path": "data/states/south-carolina.csv",
+      "title": "South Carolina (SC)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 9032,
+      "hash": "sha256:5718c767e01ad2d5e33c0d6b1f58b91c70168077055b3d5d5037604456a54061"
+    },
+    {
+      "name": "state-tennessee",
+      "path": "data/states/tennessee.csv",
+      "title": "Tennessee (TN)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 10059,
+      "hash": "sha256:5b25ff63776601ef42d86bce8438233969dc1db7daeb1910eaead4695b1efb26"
+    },
+    {
+      "name": "state-texas",
+      "path": "data/states/texas.csv",
+      "title": "Texas (TX)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 22223,
+      "hash": "sha256:b383d0aada2ff1a3f0d88772b1c158d27047ea9321b66d94c9726d6b8ec09dc7"
+    },
+    {
+      "name": "state-utah",
+      "path": "data/states/utah.csv",
+      "title": "Utah (UT)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 25702,
+      "hash": "sha256:31085afb5f216e57d7ed316c36fe3dff280f2570cab1d35b484b228b7d503951"
+    },
+    {
+      "name": "state-virginia",
+      "path": "data/states/virginia.csv",
+      "title": "Virginia (VA)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 14792,
+      "hash": "sha256:8ca986ba94b7f0bd0b383b61fbf21268756189acb393e412359fdc1d6a435e45"
+    },
+    {
+      "name": "state-washington",
+      "path": "data/states/washington.csv",
+      "title": "Washington (WA)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 3572,
+      "hash": "sha256:4890cabe1ab42a4c4d587537dc89c100ad7ea038deb0eab19fa6e4a67bf395ea"
+    },
+    {
+      "name": "state-west-virginia",
+      "path": "data/states/west-virginia.csv",
+      "title": "West Virginia (WV)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 4771,
+      "hash": "sha256:8fbcc4ef253382958f7cd7034b554e3144c95c3e7234a510270f2fbc12078c1f"
+    },
+    {
+      "name": "state-wisconsin",
+      "path": "data/states/wisconsin.csv",
+      "title": "Wisconsin (WI)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 3145,
+      "hash": "sha256:d98d352f225d48f032d28a1551d4d468a8d3f2b17523094b25fe47127ce66f0d"
+    },
+    {
+      "name": "state-wyoming",
+      "path": "data/states/wyoming.csv",
+      "title": "Wyoming (WY)",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 3382,
+      "hash": "sha256:9621c8e597397c69150bf65db00cf8085c27577b1848b15aab4e7843bc6b02ad"
+    }
+  ]
+}

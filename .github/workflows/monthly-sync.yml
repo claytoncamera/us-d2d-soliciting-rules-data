@@ -1,0 +1,36 @@
+name: Monthly sync
+
+on:
+  schedule:
+    - cron: "0 12 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monthly-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch live CSV and regenerate if changed
+        id: sync
+        run: python3 scripts/sync_and_validate.py
+      - name: Guardrail scan
+        if: steps.sync.outputs.changed == 'true'
+        run: python3 scripts/guardrail_check.py
+      - name: Verify derived files
+        if: steps.sync.outputs.changed == 'true'
+        run: python3 scripts/sync_and_validate.py --check
+      - name: Commit to main and tag vYYYY.MM when the CSV changed
+        if: steps.sync.outputs.changed == 'true'
+        run: python3 scripts/commit_and_tag.py

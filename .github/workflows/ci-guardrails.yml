@@ -1,0 +1,54 @@
+name: CI guardrails
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Guardrail scan
+        run: python3 scripts/guardrail_check.py
+      - name: Validate CSV and derived files
+        run: python3 scripts/sync_and_validate.py --check
+      - name: Validate JSON files
+        run: |
+          python3 -m json.tool data/us-d2d-soliciting-rules.json > /dev/null
+          python3 -m json.tool datapackage.json > /dev/null
+          python3 - <<'PY'
+          import json
+          d = json.load(open("data/us-d2d-soliciting-rules.json", encoding="utf-8"))
+          assert d["license"] == "CC-BY-4.0"
+          assert d["row_count"] == len(d["records"]) >= 426
+          p = json.load(open("datapackage.json", encoding="utf-8"))
+          assert p["licenses"][0]["name"] == "CC-BY-4.0"
+          assert len([r for r in p["resources"] if r["path"].startswith("data/states/")]) >= 40
+          print("JSON OK")
+          PY
+      - name: Validate CITATION.cff and workflows (YAML)
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 - <<'PY'
+          import yaml
+          c = yaml.safe_load(open("CITATION.cff", encoding="utf-8"))
+          assert c["cff-version"] == "1.2.0"
+          assert c["title"] == "U.S. Municipal Door-to-Door Soliciting Rules Dataset"
+          assert c["authors"][0]["name"] == "KnockFiber Research"
+          assert c["license"] == "CC-BY-4.0"
+          assert c["repository-code"] == "https://github.com/claytoncamera/us-d2d-soliciting-rules-data"
+          for f in [".github/workflows/ci-guardrails.yml", ".github/workflows/monthly-sync.yml"]:
+              assert isinstance(yaml.safe_load(open(f, encoding="utf-8")), dict), f
+          print("YAML OK")
+          PY
+      - name: Validate Frictionless descriptor and tables
+        run: |
+          python3 -m pip install --quiet frictionless
+          frictionless validate datapackage.json

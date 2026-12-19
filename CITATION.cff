@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "U.S. Municipal Door-to-Door Soliciting Rules Dataset"
+type: dataset
+authors:
+  - name: "KnockFiber Research"
+    website: "https://www.knockfiber.com/research/door-to-door-soliciting-rules"
+abstract: "Door-to-door soliciting, peddling and solicitor-permit rules for 426 U.S. municipalities across 40 states, compiled from published municipal codes with the quoted operative clause, code section, source and read date for each town."
+url: "https://www.knockfiber.com/research/door-to-door-soliciting-rules"
+repository-code: "https://github.com/claytoncamera/us-d2d-soliciting-rules-data"
+license: CC-BY-4.0
+date-released: "2026-12-19"
+keywords:
+  - door-to-door soliciting
+  - solicitor permit
+  - municipal code
+  - open data
+  - United States
