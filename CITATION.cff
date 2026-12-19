@@ -16,3 +16,11 @@ keywords:
   - municipal code
   - open data
   - United States
+doi: "10.5281/zenodo.25432126"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25432126"
+    description: "Concept DOI representing all versions"
+  - type: doi
+    value: "10.5281/zenodo.25432127"
+    description: "Version DOI for release v2026.12"

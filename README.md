@@ -1,5 +1,7 @@
 # U.S. Municipal Door-to-Door Soliciting Rules Dataset
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25432126.svg)](https://doi.org/10.5281/zenodo.25432126)
+
 Door-to-door soliciting, peddling and solicitor-permit rules for **426 U.S. municipalities across 40 states**, compiled by **KnockFiber Research** from published municipal codes.
 
 Canonical source: <https://www.knockfiber.com/research/door-to-door-soliciting-rules>
@@ -68,6 +70,38 @@ You may share and adapt the data for any purpose, including commercially, provid
 ```
 KnockFiber Research (2026). U.S. Municipal Door-to-Door Soliciting Rules Dataset.
 https://www.knockfiber.com/research/door-to-door-soliciting-rules
+```
+
+This dataset is archived on Zenodo. Use the Concept DOI to cite all versions; use the Version DOI to cite a specific release.
+
+- Concept DOI (all versions): [10.5281/zenodo.25432126](https://doi.org/10.5281/zenodo.25432126)
+- Version DOI (`v2026.12`): [10.5281/zenodo.25432127](https://doi.org/10.5281/zenodo.25432127) ([Zenodo record](https://zenodo.org/records/25432127))
+
+BibTeX (all versions):
+
+```bibtex
+@misc{knockfiber_research_2026_d2d_rules,
+  author    = {{KnockFiber Research}},
+  title     = {U.S. Municipal Door-to-Door Soliciting Rules Dataset},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25432126},
+  url       = {https://doi.org/10.5281/zenodo.25432126}
+}
+```
+
+BibTeX (`v2026.12`):
+
+```bibtex
+@misc{knockfiber_research_2026_d2d_rules_v2026_12,
+  author    = {{KnockFiber Research}},
+  title     = {U.S. Municipal Door-to-Door Soliciting Rules Dataset},
+  year      = {2026},
+  version   = {v2026.12},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25432127},
+  url       = {https://doi.org/10.5281/zenodo.25432127}
+}
 ```
 
 ## Updates
