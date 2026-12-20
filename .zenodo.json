@@ -1,0 +1,39 @@
+{
+  "upload_type": "dataset",
+  "title": "U.S. Municipal Door-to-Door Soliciting Rules Dataset",
+  "description": "Door-to-door soliciting, peddling and solicitor-permit rules for 426 U.S. municipalities across 40 states, compiled by KnockFiber Research from published municipal codes. Each record includes the governing code section, the quoted operative clause, the source URL, and the date the source was read. Canonical source: https://www.knockfiber.com/research/door-to-door-soliciting-rules",
+  "creators": [
+    {
+      "name": "KnockFiber Research",
+      "affiliation": "KnockFiber LLC"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "door-to-door soliciting",
+    "solicitor permit",
+    "peddler",
+    "municipal code",
+    "United States",
+    "open data"
+  ],
+  "notes": "If you use this dataset, please cite it as below.",
+  "related_identifiers": [
+    {
+      "identifier": "https://www.knockfiber.com/research/door-to-door-soliciting-rules",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/knockfiber/us-d2d-soliciting-rules-data",
+      "relation": "isIdenticalTo",
+      "resource_type": "dataset"
+    },
+    {
+      "identifier": "https://www.kaggle.com/datasets/cameraclayton/us-d2d-soliciting-rules-data",
+      "relation": "isIdenticalTo",
+      "resource_type": "dataset"
+    }
+  ]
+}
